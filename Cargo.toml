@@ -1,0 +1,58 @@
+# Copyright 2026 Enactic, Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+[package]
+name = "dora-openarm-keyboard-rust"
+version = "0.1.0"
+authors = ["Enactic, Inc."]
+description = "Dora node that teleoperates OpenArm from the keyboard (Rust port of dora-openarm-keyboard)"
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/k1000dai/dora-openarm-keyboard-rust"
+edition = "2024"
+rust-version = "1.85"
+
+[lib]
+name = "dora_openarm_keyboard_rust"
+path = "src/lib.rs"
+
+# The binary keeps the upstream console-script name so existing dataflows can
+# swap the Python node for this one without changing their `path:`.
+[[bin]]
+name = "dora-openarm-keyboard"
+path = "src/main.rs"
+
+[dependencies]
+# Pinned to the Arrow version that dora-node-api 0.5.0 depends on,
+# so that `ArrayRef` values cross the library/adapter boundary as the same type.
+arrow = "=54.2.1"
+clap = { version = "4", features = ["derive"] }
+dora-node-api = { version = "0.5.0", default-features = false }
+eyre = "0.6"
+rdev = "0.5"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+macos-accessibility-client = "0.0.1"
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Upstream's gripper constant is deliberately written 1.57 / 2.0, not PI / 4.
+approx_constant = "allow"
+# Golden values are pasted verbatim from the Python oracle's output.
+unreadable_literal = "allow"
