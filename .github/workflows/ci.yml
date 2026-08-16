@@ -14,7 +14,9 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - name: Install rdev's Linux build dependencies
+        run: sudo apt-get update && sudo apt-get install --yes libx11-dev libxi-dev libxtst-dev
       - uses: dtolnay/rust-toolchain@1.85.0
         with:
           components: clippy,rustfmt
